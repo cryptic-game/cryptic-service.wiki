@@ -22,6 +22,7 @@
         {"ok":True}
 
 * Use Endpoint **'public_info'** and the following dict format to receive public information about an given service.
+
     ***input:***
 
         {"service_uuid":"17da1e14-caa1-4476-8baa-85e7ee198ae3",
@@ -35,6 +36,7 @@
         "device": "9429667a-28c6-4cba-ae18-5652ecfa2348"}
 
 * Use Endpoint **'private_info'** and the following dict format to receive private information about an given service.
+
     ***input:***
 
         {"service_uuid":"17da1e14-caa1-4476-8baa-85e7ee198ae3",
@@ -45,6 +47,7 @@
         Full serilized Service Model -> Loop up Database Model
 
 * Use Endpoint **'turn'** and the following dict format to turn off / on your service.
+
     ***input:***
 
         {"service_uuid":"17da1e14-caa1-4476-8baa-85e7ee198ae3",
@@ -55,6 +58,7 @@
         {"ok":True}
         
 * Use Endpoint **'list'** and the following dict format to receive a list of all your services running on this device.
+
     ***input:***
 
         {"uuid_device":"9429667a-28c6-4cba-ae18-5652ecfa2348"}
@@ -68,6 +72,7 @@
         ]}
 
 * Use Endpoint **'part_owner'** and the following dict format to receive if you are have access to this service with out being owner.
+
     ***input:***
 
         {"uuid_device":"9429667a-28c6-4cba-ae18-5652ecfa2348"}
@@ -77,6 +82,7 @@
         {"ok":True}
 
 * Use Endpoint **'delete'** and the following dict format to delete a service.
+
     ***input:***
 
         {"service_uuid":"17da1e14-caa1-4476-8baa-85e7ee198ae3",
@@ -89,6 +95,7 @@
 * Use Endpoint **'bruteforce'** and the following dict format to start the bruteforce and cancel/ stop it. Means for completing a 
 bruteforce attack you have too call this endpoint twice first too start and second too interrupt and get the results. You only can hack
 SSH and Telnet. The service you call with service_uuid have to be Hydra.
+
     ***input:***
 
         {"service_uuid":"17da1e14-caa1-4476-8baa-85e7ee198ae3",
