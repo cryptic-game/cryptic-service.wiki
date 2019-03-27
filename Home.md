@@ -8,13 +8,16 @@
 4. **target_service** service_uuid the service that should be hacked
 
 
-* Use Endpoint **'create'** and the following dict format to create a wallet.
+* Use Endpoint **'create'** and the following dict format to create a service.
 
     ***input:***
 
         {"name":"SSH",
-         "uuid_device":"883297366206414abca286f0a8f46f8d",}
+         "uuid_device":"883297366206414abca286f0a8f46f8d"}
         
     ***returns:***
+        {"ok":True}
+
+
 
        
