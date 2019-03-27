@@ -102,13 +102,6 @@ SSH and Telnet. The service you call with service_uuid have to be Hydra.
          "uuid_device":"9429667a-28c6-4cba-ae18-5652ecfa2348",
          "target_service":"c2ef4271-82b7-4134-8baf-2d0589753d10",
          "target_device":"4ff8ec0d-c36c-44ce-a980-cf42d9a701fd"}
-        
-    ***returns:***
-    
-        {"uuid":"17da1e14-caa1-4476-8baa-85e7ee198ae3", 
-        "name":"SSH", 
-        "running_port": 22, 
-        "device": "9429667a-28c6-4cba-ae18-5652ecfa2348"}
 
     ***returns:***
         {"ok":True}
