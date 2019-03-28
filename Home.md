@@ -92,9 +92,7 @@
     
         {"ok":True}
         
-* Use Endpoint **'bruteforce'** and the following dict format to start the bruteforce and cancel/ stop it. Means for completing a 
-bruteforce attack you have too call this endpoint twice first too start and second too interrupt and get the results. You only can hack
-SSH and Telnet. The service you call with service_uuid have to be Hydra.
+* Use Endpoint **'use'** and the following dict format to start the service you have running on your device. For a list of services and their data requirements go here : <added later> this example below is for all existing service tools valid with some differences in the return values. 
 
     ***input:***
 
