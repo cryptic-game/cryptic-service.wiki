@@ -3,17 +3,17 @@
 ## /public_info
 ### Returns public information about a service
 Required parameters:
-- `device_uuid`: The device the service is running on
-- `service_uuid`: The UUID of the service
+- `device_uuid`: The device the service is running on \[*string*, UUID]
+- `service_uuid`: The UUID of the service \[*string*, UUID]
 
 Responses:
 - Success:
 ```json
 {
-  "uuid": "<UUID of the service>",
-  "name": "<Name of the service>", 
+  "uuid": "<UUID of the service [string, UUID]>",
+  "name": "<Name of the service [string]>", 
   "running_port": "<Port the service runs on [number]>",
-  "device": "<UUID of the device the service runs on>"
+  "device": "<UUID of the device the service runs on [string, UUID]>"
 }
 ```
 - Service not found:
@@ -29,21 +29,21 @@ Responses:
 ## /use
 ### Uses a simple service (currently `portscan`)
 Required parameters:
-- `device_uuid`: The UUID of the device the service runs on
-- `service_uuid`: The UUID of the service which should be used
+- `device_uuid`: The UUID of the device the service runs on \[*string*, UUID]
+- `service_uuid`: The UUID of the service which should be used \[*string*, UUID]
 
 Parameters for the `portscan` service:
-- `target_device`: The device to run the port-scan on
+- `target_device`: The device to run the port-scan on \[*string*, UUID]
 
 Responses:
 - Success (`portscan` service):
 ```json
 {
   "services": [{
-    "uuid": "<UUID of the service>",
-    "name": "<Name of the service>", 
+    "uuid": "<UUID of the service [string, UUID]>",
+    "name": "<Name of the service [string]>", 
     "running_port": "<Port the service runs on [number]>",
-    "device": "<UUID of the device the service runs on>"
+    "device": "<UUID of the device the service runs on [string, UUID]>"
   }]
 }
 ```
@@ -63,20 +63,20 @@ Responses:
 ## /private_info
 ### Returns private information about a service
 Required parameters:
-- `device_uuid`: The device the service is running on
-- `service_uuid`: The UUID of the service
+- `device_uuid`: The device the service is running on \[*string*, UUID]
+- `service_uuid`: The UUID of the service \[*string*, UUID]
 
 Responses:
 - Success:
 ```json
 {
-  "uuid": "<UUID of the service>",
-  "device": "<UUID of the device the service runs on>",
-  "owner": "<UUID of the owner of the service>",
-  "name": "<Name of the service>",
+  "uuid": "<UUID of the service [string, UUID]>",
+  "device": "<UUID of the device the service runs on [string, UUID]>",
+  "owner": "<UUID of the owner of the service [string, UUID]>",
+  "name": "<Name of the service [string]>",
   "running": "<Whether the service is currently running [boolean]>",
   "running_port": "<Port the service runs on [number]>",
-  "part_owner": "<UUID of the user who has hacked the service>",
+  "part_owner": "<UUID of the user who has hacked the service [string, UUID]>",
   "speed": "<Speed of the service [number]>"
 }
 ```
@@ -96,20 +96,20 @@ Responses:
 ## /toggle
 ### Toggles a service between on and off
 Required parameters:
-- `device_uuid`: The device the service is running on
-- `service_uuid`: The UUID of the service
+- `device_uuid`: The device the service is running on \[*string*, UUID]
+- `service_uuid`: The UUID of the service \[*string*, UUID]
 
 Responses:
 - Success:
 ```json
 {
-  "uuid": "<UUID of the service>",
-  "device": "<UUID of the device the service runs on>",
-  "owner": "<UUID of the owner of the service>",
-  "name": "<Name of the service>",
+  "uuid": "<UUID of the service [string, UUID]>",
+  "device": "<UUID of the device the service runs on [string, UUID]>",
+  "owner": "<UUID of the owner of the service [string, UUID]>",
+  "name": "<Name of the service [string]>",
   "running": "<Whether the service is currently running [boolean]>",
   "running_port": "<Port the service runs on [number]>",
-  "part_owner": "<UUID of the user who has hacked the service>",
+  "part_owner": "<UUID of the user who has hacked the service [string, UUID]>",
   "speed": "<Speed of the service [number]>"
 }
 ```
@@ -129,8 +129,8 @@ Responses:
 ## /delete
 ### Deletes an existing service
 Required parameters:
-- `device_uuid`: The device the service is running on
-- `service_uuid`: The UUID of the service
+- `device_uuid`: The device the service is running on \[*string*, UUID]
+- `service_uuid`: The UUID of the service \[*string*, UUID]
 
 Responses:
 - Success:
@@ -153,20 +153,20 @@ Responses:
 ## /list
 ### Returns a list of the services on a device
 Required parameters:
-- `device_uuid`: The UUID of the device 
+- `device_uuid`: The UUID of the device \[*string*, UUID]
 
 Responses:
 - Success:
 ```json
 {
   "services": [{
-    "uuid": "<UUID of the service>",
-    "device": "<UUID of the device the service runs on>",
-    "owner": "<UUID of the owner of the service>",
-    "name": "<Name of the service>",
+    "uuid": "<UUID of the service [string, UUID]>",
+    "device": "<UUID of the device the service runs on [string, UUID]>",
+    "owner": "<UUID of the owner of the service [string, UUID]>",
+    "name": "<Name of the service [string]>",
     "running": "<Whether the service is currently running [boolean]>",
     "running_port": "<Port the service runs on [number]>",
-    "part_owner": "<UUID of the user who has hacked the service>",
+    "part_owner": "<UUID of the user who has hacked the service [string, UUID]>",
     "speed": "<Speed of the service [number]>"
   }]
 }
@@ -187,23 +187,23 @@ Responses:
 ## /create
 ### Installs a new service on a device
 Required parameters:
-- `device_uuid`: The UUID of the device the service should be created on
-- `name`: The name of the service (one of `ssh`, `telnet`, `portscan`, `bruteforce` or `miner`)
+- `device_uuid`: The UUID of the device the service should be created on \[*string*, UUID]
+- `name`: The name of the service (one of `ssh`, `telnet`, `portscan`, `bruteforce` or `miner`) \[*string*]
 
 Parameters if `name` is `miner`:
-- `wallet_uuid`: The UUID of the wallet the generated coins from the miner should be transferred to
+- `wallet_uuid`: The UUID of the wallet the generated coins from the miner should be transferred to \[*string*, UUID]
 
 Responses:
 - Success:
 ```json
 {
-  "uuid": "<UUID of the service>",
-  "device": "<UUID of the device the service runs on>",
-  "owner": "<UUID of the owner of the service>",
-  "name": "<Name of the service>",
+  "uuid": "<UUID of the service [string, UUID]>",
+  "device": "<UUID of the device the service runs on [string, UUID]>",
+  "owner": "<UUID of the owner of the service [string, UUID]>",
+  "name": "<Name of the service [string]>",
   "running": "<Whether the service is currently running [boolean]>",
   "running_port": "<Port the service runs on [number]>",
-  "part_owner": "<UUID of the user who has hacked the service>",
+  "part_owner": "<UUID of the user who has hacked the service [string, UUID]>",
   "speed": "<Speed of the service [number]>"
 }
 ```
@@ -231,7 +231,7 @@ Responses:
 ## /part_owner
 ### Returns whether you have hacked a device and have access to it
 Required parameters:
-- `device_uuid`: The UUID of the device
+- `device_uuid`: The UUID of the device \[*string*, UUID]
 
 Responses:
 - You have access:
@@ -247,11 +247,11 @@ Responses:
 {"error": "invalid_input_data"}
 ```
 
-## /check_part_owner _[MS]_
+## /check_part_owner _\[MS]_
 ### Returns whether a user has hacked a device and has access to it
 Required parameters:
-- `device_uuid`: The UUID of the device
-- `user_uuid` The UUID of the user
+- `device_uuid`: The UUID of the device \[*string*, UUID]
+- `user_uuid` The UUID of the user \[*string*, UUID]
 
 Responses:
 - You have access:
@@ -267,15 +267,15 @@ Responses:
 {"error": "invalid_input_data"}
 ```
 
-## /hardware/scale _[MS]_
-###
+## /hardware/scale _\[MS]_
+### <!-- To do: add description -->
 Required parameters:
-- `service_uuid`: The UUID of the service
-- `cpu`
-- `ram`
-- `gpu`
-- `disk`
-- `network`
+- `service_uuid`: The UUID of the service \[*string*, UUID]
+- `cpu` \[*number*]
+- `ram` \[*number*]
+- `gpu` \[*number*]
+- `disk` \[*number*]
+- `network` \[*number*]
 
 Responses:
 - Success:
@@ -283,10 +283,10 @@ Responses:
 {"ok": true}
 ```
 
-## /hardware/stop _[MS]_
+## /hardware/stop _\[MS]_
 ### Stops all services on a device
 Required parameters:
-- `device_uuid`: The UUID of the device
+- `device_uuid`: The UUID of the device \[*string*, UUID]
 
 Responses:
 - Success:
@@ -294,10 +294,10 @@ Responses:
 {"ok": true}
 ```
 
-## /hardware/delete _[MS]_
+## /hardware/delete _\[MS]_
 ### Deletes all services on a device
 Required parameters:
-- `device_uuid`: The UUID of the device
+- `device_uuid`: The UUID of the device \[*string*, UUID]
 
 Responses:
 - Success:
@@ -310,10 +310,10 @@ Responses:
 ## /bruteforce/attack
 ### Starts a bruteforce attack against a service
 Required parameters:
-- `device_uuid`: The UUID of the device the service which is used to start the attack is on
-- `service_uuid`: The UUID of the bruteforce service which is used to start the attack
-- `target_device`: The UUID of the target device
-- `target_service`: The UUID of the service to attack
+- `device_uuid`: The UUID of the device the service which is used to start the attack is on \[*string*, UUID]
+- `service_uuid`: The UUID of the bruteforce service which is used to start the attack \[*string*, UUID]
+- `target_device`: The UUID of the target device \[*string*, UUID]
+- `target_service`: The UUID of the service to attack \[*string*, UUID]
 
 Responses:
 - Success:
@@ -340,17 +340,17 @@ Responses:
 ## /bruteforce/status
 ### Returns the progress of a bruteforce attack
 Required parameters:
-- `device_uuid`: The UUID of the device the bruteforce service runs on
-- `service_uuid`: The UUID of the bruteforce service
+- `device_uuid`: The UUID of the device the bruteforce service runs on \[*string*, UUID]
+- `service_uuid`: The UUID of the bruteforce service \[*string*, UUID]
 
 Responses:
 - Success:
 ```json
 {
-  "uuid": "<The UUID of the bruteforce service>",
-  "started": "<Timestamp of the begin of the bruteforce attack or of the last time the /bruteforce/status endpoint was called [number]",
-  "target_service": "<The UUID of the service the bruteforce service is currently attacking>",
-  "target_device": "<The UUID of the device the target service is running on>",
+  "uuid": "<The UUID of the bruteforce service [string, UUID]>",
+  "started": "<Time stamp of the begin of the bruteforce attack or of the last time the /bruteforce/status endpoint was called [number]",
+  "target_service": "<The UUID of the service the bruteforce service is currently attacking [string, UUID]>",
+  "target_device": "<The UUID of the device the target service is running on [string, UUID]>",
   "progress": "<The progress of the bruteforce attack [number]>"
 }
 ```
@@ -362,8 +362,8 @@ Responses:
 ## /bruteforce/stop
 ### Stops a running bruteforce attack
 Required parameters:
-- `device_uuid`: The UUID of the device the bruteforce service runs on
-- `service_uuid`: The UUID of the bruteforce service
+- `device_uuid`: The UUID of the device the bruteforce service runs on \[*string*, UUID]
+- `service_uuid`: The UUID of the bruteforce service \[*string*, UUID]
 
 Responses:
 - Success:
@@ -372,7 +372,7 @@ Responses:
   "ok": true, 
   "access": "<Whether the attack was successful and you now have access to the device [boolean]>", 
   "progress": "<The progress of the bruteforce attack [number]", 
-  "target_device": "<The target device you now have access to if the attack was successful>"
+  "target_device": "<The target device you now have access to if the attack was successful [string, UUID]>"
 }
 ```
 - The bruteforce service was not found or the bruteforce target service does not exist anymore:
@@ -393,16 +393,16 @@ Responses:
 ## /miner/get
 ### Returns properties of a miner service
 Required parameters:
-- `service_uuid`: The UUID of the miner service
+- `service_uuid`: The UUID of the miner service \[*string*, UUID]
 
 Responses:
 - Success:
 ```json
 {
-  "uuid": "<The UUID of the miner service>",
-  "wallet": "<The wallet the miner currently transfers its generated morphcoins to>",
-  "started": "<The timestamp of the start or the last coin transfer [number]>",
-  "power": "<The current power allocated to the miner 0-1 [number]>"
+  "uuid": "<The UUID of the miner service [string, UUID]>",
+  "wallet": "<The wallet the miner currently transfers its generated morphcoins to [string, UUID]>",
+  "started": "<The time stamp of the start or the last coin transfer [number]>",
+  "power": "<The current power allocated to the miner [number, 0-1]>"
 }
 ```
 - The miner service was not found:
@@ -417,17 +417,17 @@ Responses:
 ## /miner/list
 ### Returns a list of miners which are connected to a wallet
 Required parameters:
-- `wallet_uuid`: The UUID of the wallet
+- `wallet_uuid`: The UUID of the wallet \[*string*, UUID]
 
 Responses:
 - Success:
 ```json
 {
   "miners": [{
-    "uuid": "<The UUID of the miner service>",
-    "wallet": "<The wallet the miner currently transfers its generated morphcoins to>",
-    "started": "<The timestamp of the start or the last coin transfer [number]>",
-    "power": "<The current computing power allocated to the miner 0-1 [number]>"
+    "uuid": "<The UUID of the miner service [string, UUID]>",
+    "wallet": "<The wallet the miner currently transfers its generated morphcoins to [string, UUID]>",
+    "started": "<The time stamp of the start or the last coin transfer [number]>",
+    "power": "<The current computing power allocated to the miner [number, 0-1]>"
   }]
 }
 ```
@@ -435,17 +435,17 @@ Responses:
 ## /miner/wallet
 ### Connects the miner to another wallet
 Required parameters:
-- `service_uuid`: The UUID of the miner service
-- `wallet_uuid`: The UUID of the wallet to connect to the miner
+- `service_uuid`: The UUID of the miner service \[*string*, UUID]
+- `wallet_uuid`: The UUID of the wallet to connect to the miner \[*string*, UUID]
 
 Responses:
 - Success:
 ```json
 {
-  "uuid": "<The UUID of the miner service>",
-  "wallet": "<The wallet the miner currently transfers its generated morphcoins to>",
-  "started": "<The timestamp of the start or the last coin transfer [number]>",
-  "power": "<The current computing power allocated to the miner 0-1 [number]>"
+  "uuid": "<The UUID of the miner service [string, UUID]>",
+  "wallet": "<The wallet the miner currently transfers its generated morphcoins to [string, UUID]>",
+  "started": "<The time stamp of the start or the last coin transfer [number]>",
+  "power": "<The current computing power allocated to the miner [number, 0-1]>"
 }
 ```
 - The miner service was not found:
@@ -472,17 +472,17 @@ Responses:
 ## /miner/power
 ### Changes the computing power allocated to a miner
 Required parameters:
-- `service_uuid`: The UUID of the miner service
-- `power`: The new computing power (0-1)
+- `service_uuid`: The UUID of the miner service \[*string*, UUID]
+- `power`: The new computing power \[*number*, 0-1]
 
 Responses:
 - Success:
 ```json
 {
-  "uuid": "<The UUID of the miner service>",
-  "wallet": "<The wallet the miner currently transfers its generated morphcoins to>",
-  "started": "<The timestamp of the start or the last coin transfer [number]>",
-  "power": "<The current computing power allocated to the miner 0-1 [number]>"
+  "uuid": "<The UUID of the miner service [string, UUID]>",
+  "wallet": "<The wallet the miner currently transfers its generated morphcoins to [string, UUID]>",
+  "started": "<The time stamp of the mining-start or the last coin transfer [number]>",
+  "power": "<The current computing power allocated to the miner [number, 0-1]>"
 }
 ```
 - The miner service was not found:
@@ -502,10 +502,10 @@ Responses:
 {"error": "invalid_input_data"}
 ```
 
-## /miner/collect _[MS]_
+## /miner/collect _\[MS]_
 ### Returns all newly mined morphcoins from all miners which are connected to a given wallet
 Required parameters:
-- `wallet_uuid`: The UUID of the wallet
+- `wallet_uuid`: The UUID of the wallet \[*string*, UUID]
 
 Responses:
 - Success:
