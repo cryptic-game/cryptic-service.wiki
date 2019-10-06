@@ -235,6 +235,27 @@ Responses:
 {"ok": false}
 ```
 
+## /list_part_owner
+### Returns a list of services the user has hacked
+No parameters.
+
+Responses:
+- Success:
+```json
+{
+  "services": [{
+    "uuid": "<UUID of the service [string, UUID]>",
+    "device": "<UUID of the device the service runs on [string, UUID]>",
+    "owner": "<UUID of the owner of the service [string, UUID]>",
+    "name": "<Name of the service [string]>",
+    "running": "<Whether the service is currently running [boolean]>",
+    "running_port": "<Port the service runs on [number]>",
+    "part_owner": "<UUID of the user who has hacked the service [string, UUID]>",
+    "speed": "<Speed of the service [number]>"
+    }]
+}
+```
+
 ## /check_part_owner _\[MS]_
 ### Returns whether a user has hacked a device and has access to it
 Required parameters:
