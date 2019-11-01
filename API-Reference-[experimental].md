@@ -436,10 +436,22 @@ Responses:
 ```json
 {
   "miners": [{
-    "uuid": "<The UUID of the miner service [string, UUID]>",
-    "wallet": "<The wallet the miner currently transfers its generated morphcoins to [string, UUID]>",
-    "started": "<The time stamp of the start or the last coin transfer [number]>",
-    "power": "<The current computing power allocated to the miner [number, 0-1]>"
+    "miner": {
+      "uuid": "<The UUID of the miner service [string, UUID]>",
+      "wallet": "<The wallet the miner currently transfers its generated morphcoins to [string, UUID]>",
+      "started": "<The time stamp of the start or the last coin transfer [number]>",
+      "power": "<The current computing power allocated to the miner [number, 0-1]>"
+    },
+    "service": {
+      "uuid": "<UUID of the service [string, UUID]>",
+      "device": "<UUID of the device the service runs on [string, UUID]>",
+      "owner": "<UUID of the owner of the service [string, UUID]>",
+      "name": "<Name of the service [string]>",
+      "running": "<Whether the service is currently running [boolean]>",
+      "running_port": "<Port the service runs on [number]>",
+      "part_owner": "<UUID of the user who has hacked the service [string, UUID]>",
+      "speed": "<Speed of the service [number]>"
+    }
   }]
 }
 ```
