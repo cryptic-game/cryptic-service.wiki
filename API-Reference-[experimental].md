@@ -137,6 +137,10 @@ Responses:
 ```json
 {"error": "service_not_found"}
 ```
+- The service is enforced and therefore cannot be deleted
+```json
+{"error": "cannot_delete_enforced_service"}
+```
 - No permission to delete the service:
 ```json
 {"error": "permission_denied"}
@@ -254,6 +258,34 @@ Responses:
     "speed": "<Speed of the service [number]>"
     }]
 }
+```
+
+## /device_init _\[MS]_
+### Initiate a new device with the enoforced services
+Required parameters:
+- `device_uuid`: UUID of the new device \[*string*, UUID]
+- `user`: UUID of the owner of the device \[*string*, UUID]
+
+Responses:
+- Success:
+```json
+{"ok": true}
+```
+
+## /device_restart _\[MS]_
+### Start the enforced services of a device that hast just been started
+Required parameters:
+- `device_uuid`: UUID of the new device \[*string*, UUID]
+- `user`: UUID of the owner of the device \[*string*, UUID]
+
+Responses:
+- Success:
+```json
+{"ok": true}
+```
+- There was an error while starting the service:
+```json
+{"error": "could_not_start_service"}
 ```
 
 ## /check_part_owner _\[MS]_
