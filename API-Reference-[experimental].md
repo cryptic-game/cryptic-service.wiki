@@ -18,7 +18,15 @@ Responses:
 ```
 - The service does not exist:
 ```json
-{"error": "unknown_service"}
+{"error": "service_not_found"}
+```
+- The device does not exist:
+```json
+{"error": "device_not_found"}
+```
+- The device is offline:
+```json
+{"error": "device_not_online"}
 ```
 
 
@@ -43,9 +51,21 @@ Responses:
   }]
 }
 ```
-- Service not found or no permission:
+- Service not found:
 ```json
-{"error": "unknown_service"}
+{"error": "service_not_found"}
+```
+- The device does not exist:
+```json
+{"error": "device_not_found"}
+```
+- The device is offline:
+```json
+{"error": "device_not_online"}
+```
+- Permission denied:
+```json
+{"error": "permission_denied"}
 ```
 - That service cannot be used:
 ```json
@@ -76,9 +96,17 @@ Responses:
   "speed": "<Speed of the service [number]>"
 }
 ```
-- The service does not exist:
+- Service not found or no permission:
 ```json
-{"error": "unknown_service"}
+{"error": "service_not_found"}
+```
+- The device does not exist:
+```json
+{"error": "device_not_found"}
+```
+- The device is offline:
+```json
+{"error": "device_not_online"}
 ```
 - No permission to get private information about the service
 ```json
@@ -109,6 +137,10 @@ Responses:
 ```json
 {"error": "service_not_found"}
 ```
+- The device does not exist:
+```json
+{"error": "device_not_found"}
+```
 - No permission to toggle the service:
 ```json
 {"error": "permission_denied"}
@@ -136,6 +168,14 @@ Responses:
 - The service does not exist:
 ```json
 {"error": "service_not_found"}
+```
+- The device does not exist:
+```json
+{"error": "device_not_found"}
+```
+- The device is offline:
+```json
+{"error": "device_not_online"}
 ```
 - The service is enforced and therefore cannot be deleted
 ```json
@@ -171,6 +211,10 @@ Responses:
 ```json
 {"error": "device_not_found"}
 ```
+- The device is offline:
+```json
+{"error": "device_not_online"}
+```
 - No permission to get a list of the services:
 ```json
 {"error": "permission_denied"}
@@ -202,6 +246,10 @@ Responses:
 - The device does not exist:
 ```json
 {"error": "device_not_found"}
+```
+- The device is offline:
+```json
+{"error": "device_not_online"}
 ```
 - No permission to create a service on this device:
 ```json
@@ -237,6 +285,14 @@ Responses:
 - You have not hacked the device:
 ```json
 {"ok": false}
+```
+- The device does not exist:
+```json
+{"error": "device_not_found"}
+```
+- The device is offline:
+```json
+{"error": "device_not_online"}
 ```
 
 ## /list_part_owner
@@ -372,6 +428,18 @@ Responses:
 ```json
 {"error": "service_not_found"}
 ```
+- The device does not exist:
+```json
+{"error": "device_not_found"}
+```
+- The device is offline:
+```json
+{"error": "device_not_online"}
+```
+- Permission denied:
+```json
+{"error": "permission_denied"}
+```
 - The target service is not running:
 ```json
 {"error": "service_not_running"}
@@ -406,6 +474,18 @@ Responses:
 ```json
 {"error": "service_not_found"}
 ```
+- The device does not exist:
+```json
+{"error": "device_not_found"}
+```
+- The device is offline:
+```json
+{"error": "device_not_online"}
+```
+- Permission denied:
+```json
+{"error": "permission_denied"}
+```
 - The bruteforce service is not currently running an attack:
 ```json
 {"error": "attack_not_running"}
@@ -431,9 +511,25 @@ Responses:
 ```json
 {"error": "service_not_found"}
 ```
+- The device does not exist:
+```json
+{"error": "device_not_found"}
+```
+- The device is offline:
+```json
+{"error": "device_not_online"}
+```
+- Permission denied:
+```json
+{"error": "permission_denied"}
+```
 - The bruteforce service is not currently running an attack:
 ```json
 {"error": "attack_not_running"}
+```
+- The target service is not running anymore:
+```json
+{"error": "service_not_running"}
 ```
 
 # Crypto-Miner Service
@@ -453,9 +549,21 @@ Responses:
   "power": "<The current power allocated to the miner [number, 0-1]>"
 }
 ```
-- The miner service does not exist:
+- Service not found:
 ```json
-{"error": "miner_not_found"}
+{"error": "service_not_found"}
+```
+- The device does not exist:
+```json
+{"error": "device_not_found"}
+```
+- The device is offline:
+```json
+{"error": "device_not_online"}
+```
+- Permission denied:
+```json
+{"error": "permission_denied"}
 ```
 
 ## /miner/list
@@ -504,15 +612,19 @@ Responses:
   "power": "<The current computing power allocated to the miner [number, 0-1]>"
 }
 ```
-- The miner service does not exist:
+- Service not found:
 ```json
-{"error": "miner_not_found"}
+{"error": "service_not_found"}
 ```
-- The device the miner was running on does not exist anymore:
+- The device does not exist:
 ```json
 {"error": "device_not_found"}
 ```
-- No permission to change the wallet:
+- The device is offline:
+```json
+{"error": "device_not_online"}
+```
+- Permission denied:
 ```json
 {"error": "permission_denied"}
 ```
@@ -537,15 +649,19 @@ Responses:
   "power": "<The current computing power allocated to the miner [number, 0-1]>"
 }
 ```
-- The miner service does not exist:
+- Service not found:
 ```json
-{"error": "miner_not_found"}
+{"error": "service_not_found"}
 ```
-- The device the miner was running on does not exist anymore:
+- The device does not exist:
 ```json
 {"error": "device_not_found"}
 ```
-- No permission to change the computing power:
+- The device is offline:
+```json
+{"error": "device_not_online"}
+```
+- Permission denied:
 ```json
 {"error": "permission_denied"}
 ```
