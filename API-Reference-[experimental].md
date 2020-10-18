@@ -141,6 +141,10 @@ Responses:
 ```json
 {"error": "device_not_found"}
 ```
+- The device is offline:
+```json
+{"error": "device_not_online"}
+```
 - No permission to toggle the service:
 ```json
 {"error": "permission_denied"}
